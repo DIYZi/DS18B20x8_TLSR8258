@@ -1,0 +1,7 @@
+out/
+firmware/out/
+*.o
+*.elf
+*.lst
+*.map
+.DS_Store
