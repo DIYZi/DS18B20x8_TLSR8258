@@ -90,6 +90,18 @@ Zigbee model `DS18B20x8_TLSR8258`, vendor `DIY&Zi`.
 * Wired flashing: Telink Burning EVK (BDT 1.3.0: `bdt 8258 wf 0x00 -i file.bin`,
   then `bdt 8258 rst`) or `tools/TlsrPgm.py` over the CH340K port.
 
+## Releases
+
+Every firmware release is published on GitHub as a Release with two assets:
+* `ds18b20x8_zr_Vx.y.zz.bin` — raw image (wired flashing)
+* `6565-0208-<fileVersion>-ds18b20x8_zr.zigbee` — OTA image
+
+Publishing a new release:
+1. bump `APP_BUILD` in `src/include/version_cfg.h`
+2. clean build: `rm -rf out *.zigbee && make`
+3. copy the `.bin` and the `.zigbee` into `files/`, commit and push
+4. `gh release create v1.0.xx --title v1.0.xx --notes "<changelog>" files/ds18b20x8_zr_V1.0.xx.bin files/6565-...zigbee`
+
 ## Build
 
 ```bash
